@@ -10,13 +10,13 @@ interface ChatMessageProps {
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, onSuggestTopicClick }) => {
   const isUser = message.role === MessageRole.USER;
   const messageClasses = isUser
-    ? 'bg-blue-500 text-white self-end rounded-br-none'
-    : 'bg-gray-200 text-gray-800 self-start rounded-bl-none';
+    ? 'bg-blue-500 text-white self-end rounded-br-none shadow-md' // Added shadow-md
+    : 'bg-gray-100 text-gray-800 self-start rounded-bl-none shadow-md'; // Changed bg-gray-200 to bg-gray-100 and added shadow-md
   const roleLabel = isUser ? 'You' : 'Jay (AI Assistant)';
   const avatarBg = isUser ? 'bg-blue-500' : 'bg-purple-500';
 
   return (
-    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4`}>
+    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4 fade-in-slide-up`}> {/* Added fade-in-slide-up class */}
       {!isUser && (
         <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${avatarBg} mr-2`}>
           AI
